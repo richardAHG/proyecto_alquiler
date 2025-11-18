@@ -1,0 +1,199 @@
+generator client {
+  provider = "prisma-client-js"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+  schemas  = ["alquiler", "auth", "mantenimiento", "personal", "punto"]
+}
+
+model alquiler_detalle {
+  id                 Int       @id @default(autoincrement())
+  observacion        String?
+  precio             Decimal   @db.Decimal(10, 2)
+  cantidad           Int
+  cantidad_retornada Int?      @default(0)
+  fk_alquiler_id     Int
+  fk_equipo_id       Int
+  creado_por         Int?
+  modificado_por     Int?
+  eliminado_por      Int?
+  creado_en          DateTime? @db.Timestamp(6)
+  modificado_en      DateTime? @db.Timestamp(6)
+  eliminado_en       DateTime? @db.Timestamp(6)
+  activo             Boolean   @default(true)
+  estado             Boolean   @default(true)
+
+  @@schema("alquiler")
+}
+
+model alquileres {
+  id                   Int       @id @default(autoincrement())
+  sub_total            Decimal   @db.Decimal(10, 2)
+  fk_persona_id        Int
+  p_estado_alquiler_id Int
+  creado_por           Int?
+  modificado_por       Int?
+  eliminado_por        Int?
+  creado_en            DateTime? @db.Timestamp(6)
+  modificado_en        DateTime? @db.Timestamp(6)
+  eliminado_en         DateTime? @db.Timestamp(6)
+  fecha_devolucion     DateTime  @db.Date
+  activo               Boolean   @default(true)
+  estado               Boolean   @default(true)
+  fecha_resolucion     DateTime?  @db.Date
+
+  @@schema("alquiler")
+}
+
+model parametros {
+  id             Int       @id @default(autoincrement())
+  grupo          String    @db.VarChar
+  nombre         String    @db.VarChar
+  valor          Int
+  fk_persona_id  Int?
+  creado_por     Int?
+  modificado_por Int?
+  eliminado_por  Int?
+  creado_en      DateTime? @db.Timestamp(6)
+  modificado_en  DateTime? @db.Timestamp(6)
+  eliminado_en   DateTime? @db.Timestamp(6)
+  activo         Boolean   @default(true)
+  estado         Boolean   @default(true)
+
+  @@schema("auth")
+}
+
+model persona_rol {
+  id             Int       @id(map: "personal_rol_pk") @default(autoincrement())
+  fk_persona_id  Int?
+  fk_rol_id      Int?
+  creado_por     Int?
+  modificado_por Int?
+  eliminado_por  Int?
+  creado_en      DateTime? @db.Timestamp(6)
+  modificado_en  DateTime? @db.Timestamp(6)
+  eliminado_en   DateTime? @db.Timestamp(6)
+  activo         Boolean   @default(true)
+  estado         Boolean   @default(true)
+
+  @@schema("auth")
+}
+
+model roles {
+  id             Int       @id(map: "roles_pk") @default(autoincrement())
+  nombre         String    @db.VarChar
+  fk_persona_id  Int?
+  creado_por     Int?
+  modificado_por Int?
+  eliminado_por  Int?
+  creado_en      DateTime? @db.Timestamp(6)
+  modificado_en  DateTime? @db.Timestamp(6)
+  eliminado_en   DateTime? @db.Timestamp(6)
+  activo         Boolean   @default(true)
+  estado         Boolean   @default(true)
+
+  @@schema("auth")
+}
+
+model usuarios {
+  id               Int       @id @default(autoincrement())
+  usuario          String    @db.VarChar
+  password         String
+  telefono         String?   @db.VarChar
+  p_codigo_pais_id Int?
+  fk_persona_id    Int
+  creado_por       Int?
+  modificado_por   Int?
+  eliminado_por    Int?
+  creado_en        DateTime? @db.Timestamp(6)
+  modificado_en    DateTime? @db.Timestamp(6)
+  eliminado_en     DateTime? @db.Timestamp(6)
+  activo           Boolean   @default(true)
+  estado           Boolean   @default(true)
+
+  @@schema("auth")
+}
+
+model mantenimientos {
+  id                        Int       @id(map: "alquiler_detalle_pkey") @default(autoincrement())
+  cantidad                  Int
+  fk_alquiler_detalle_id    Int?
+  fk_equipo_id              Int
+  p_estado_mantenimiento_id Int
+  creado_por                Int?
+  modificado_por            Int?
+  eliminado_por             Int?
+  creado_en                 DateTime? @db.Timestamp(6)
+  modificado_en             DateTime? @db.Timestamp(6)
+  eliminado_en              DateTime? @db.Timestamp(6)
+  fecha_resolucion          DateTime? @db.Date
+  activo                    Boolean   @default(true)
+  estado                    Boolean   @default(true)
+
+  @@schema("mantenimiento")
+}
+
+model personas {
+  id               Int       @id @default(autoincrement())
+  nombre           String    @db.VarChar
+  apellido_paterno String?   @db.VarChar
+  apellido_materno String?   @db.VarChar
+  numero_documento String?   @db.VarChar
+  correo           String?   @db.VarChar
+  direccion        String?   @db.VarChar
+  p_documento_id   Int?
+  creado_por       Int?
+  modificado_por   Int?
+  eliminado_por    Int?
+  creado_en        DateTime? @db.Timestamp(6)
+  modificado_en    DateTime? @db.Timestamp(6)
+  eliminado_en     DateTime? @db.Timestamp(6)
+  activo           Boolean   @default(true)
+  estado           Boolean   @default(true)
+
+  @@schema("personal")
+}
+
+model categorias {
+  id             Int       @id @default(autoincrement())
+  nombre         String    @db.VarChar
+  nivel          Int?      @default(0)
+  orden          Int?      @default(1)
+  fk_persona_id  Int?
+  parent_id      Int?
+  creado_por     Int?
+  modificado_por Int?
+  eliminado_por  Int?
+  creado_en      DateTime? @db.Timestamp(6)
+  modificado_en  DateTime? @db.Timestamp(6)
+  eliminado_en   DateTime? @db.Timestamp(6)
+  activo         Boolean   @default(true)
+  estado         Boolean   @default(true)
+
+  @@schema("punto")
+}
+
+model equipos {
+  id               Int       @id @default(autoincrement())
+  nombre           String    @db.VarChar
+  precio           Decimal   @db.Decimal(10, 2)
+  stock            Int       @default(0)
+  stock_disponible Int       @default(0)
+  orden            Int?      @default(1)
+  fk_categoria_id  Int
+  fk_persona_id    Int?
+  file             String?
+  creado_por       Int?
+  modificado_por   Int?
+  eliminado_por    Int?
+  creado_en        DateTime? @db.Timestamp(6)
+  modificado_en    DateTime? @db.Timestamp(6)
+  eliminado_en     DateTime? @db.Timestamp(6)
+  activo           Boolean   @default(true)
+  estado           Boolean   @default(true)
+
+  @@schema("punto")
+}

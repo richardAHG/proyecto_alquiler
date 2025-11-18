@@ -1,0 +1,16 @@
+version: '3.8'
+
+services:
+  db_alquiler_service:
+    image: postgres:13
+    container_name: db_alquiler_container
+    environment:
+      - PGTZ=America/Lima
+      - POSTGRES_DB=db_alquiler
+      - POSTGRES_USER=root
+      - POSTGRES_PASSWORD=123
+      - POSTGRES_INITDB_ARGS=--username=root
+    ports:
+      - '6000:5432'
+    volumes:
+      - ./postgres_data_alquiler:/var/lib/postgresql/data
