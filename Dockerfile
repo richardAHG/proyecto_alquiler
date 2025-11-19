@@ -4,6 +4,7 @@ workdir /app
 
 copy package*.json tsconfig.json ./
 copy prisma/ ./prisma/
+copy schema.sql schema-cliente.sql ./
 copy src/ ./src/
 
 run npm install --legacy-peer-deps 
