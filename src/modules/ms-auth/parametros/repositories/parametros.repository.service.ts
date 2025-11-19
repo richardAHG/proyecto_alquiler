@@ -100,11 +100,11 @@ export class ParametrosRepositoryService {
       grupo,
       expandRepo = [],
     } = extraFieldDto || {};
-    if (page !== undefined && offset !== undefined) {
-      throw new BadRequestException(
-        'No se puede usar page y offset simultáneamente',
-      );
-    }
+    // if (page !== undefined && offset !== undefined) {
+    //   throw new BadRequestException(
+    //     'No se puede usar page y offset simultáneamente',
+    //   );
+    // }
     const usePagination = page !== undefined || offset !== undefined;
     const whereInput: ClientWhereRepository = {
       estado: true,

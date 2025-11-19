@@ -1,16 +1,63 @@
+# version: '3.8'
+
+# services:
+#   db_alquiler_service:
+#     image: postgres:13
+#     container_name: db_alquiler_container
+#     environment:
+#       - PGTZ=America/Lima
+#       - POSTGRES_DB=db_alquiler
+#       - POSTGRES_USER=root
+#       - POSTGRES_PASSWORD=123
+#       - POSTGRES_INITDB_ARGS=--username=root
+#     ports:
+#       - '6000:5432'
+#     volumes:
+#       - ./postgres_data_alquiler:/var/lib/postgresql/data
+
 version: '3.8'
 
 services:
-  db_alquiler_service:
-    image: postgres:13
-    container_name: db_alquiler_container
-    environment:
-      - PGTZ=America/Lima
-      - POSTGRES_DB=db_alquiler
-      - POSTGRES_USER=root
-      - POSTGRES_PASSWORD=123
-      - POSTGRES_INITDB_ARGS=--username=root
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: proyect-ia-agent-mcp
     ports:
-      - '6000:5432'
-    volumes:
-      - ./postgres_data_alquiler:/var/lib/postgresql/data
+      - "3000:3000"
+    # volumes:
+    #   - .:/usr/src/app
+    command: npm run start:dev
+    environment:
+      - NODE_ENV=development
+  # db_postgres:
+  #   image: postgres:13
+  #   container_name: proyect-ia-agent-mcp-db
+  #   environment:
+  #     PGTZ: America/Lima
+  #     POSTGRES_USER: root
+  #     POSTGRES_PASSWORD: 123456
+  #     POSTGRES_DB: proyect_ia_agent_mcp
+  #     POSTGRES_INITDB_ARGS: --username=root
+  #     POSTGRES_SSL_MODE: allow
+  #   ports:
+  #     - "5432:5432"
+  #   volumes:
+  #     - db_mcp_data:/var/lib/postgresql/data
+  # db_mcp:
+  #   image: postgres:13
+  #   container_name: container_db_mcp
+  #   environment:
+  #     - PGTZ=America/Lima
+  #     - POSTGRES_DB=db_mcp
+  #     - POSTGRES_USER=root
+  #     - POSTGRES_PASSWORD=123
+  #     - POSTGRES_INITDB_ARGS=--username=root
+  #   ports:
+  #     - '6500:5432'
+  #   volumes:
+  #     - ./postgres_data_sst:/var/lib/postgresql/data
+
+# volumes:
+#   db_mcp_data:
+#     driver: local
